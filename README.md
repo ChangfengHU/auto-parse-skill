@@ -1,6 +1,6 @@
 # auto-parse
 
-解析抖音、小红书视频链接，自动去水印并上传到 R2，返回永久可访问地址。支持完整分享文本输入（含前后文字），自动提取链接。
+解析抖音、小红书、YouTube 视频链接并返回 R2 地址；YouTube 元数据、字幕/转写和下载复用现有 `vyibc-youtube` MCP。支持完整分享文本输入（含前后文字），自动提取链接。
 
 ---
 
@@ -37,6 +37,7 @@ bash <(curl -fsSL 'https://skill.vyibc.com/install-auto-parse.sh')
 - `v.douyin.com`
 - `xiaohongshu.com`
 - `xhslink.com`
+- `youtube.com/watch?v=...` / `youtu.be/...`
 
 ---
 
@@ -44,7 +45,7 @@ bash <(curl -fsSL 'https://skill.vyibc.com/install-auto-parse.sh')
 
 | 模式 | 说明 |
 |------|------|
-| `parse` | 解析抖音或小红书链接，去水印上传 R2。抖音默认无水印（~25s，需服务端有效 Cookie），传 watermark=true 走快速有水印模式（~3s）。小红书固定无水印（~5s）。 |
+| `parse` | 解析抖音、小红书或 YouTube 链接并返回 R2 地址。YouTube 额外返回标题、作者、时长、统计、字幕/转写和切片 URL；十分钟视频可能接近数分钟。 |
 
 ---
 
@@ -102,3 +103,9 @@ skills/
 ```
 
 `scripts/auto-parse.sh` 和安装后的 `skills/auto-parse/scripts/run.sh` 来自同一份脚本。
+
+### YouTube
+
+```bash
+bash <(curl -fsSL https://skill.vyibc.com/auto-parse.sh) --mode=parse --url='https://www.youtube.com/watch?v=XGa55NOqF7E'
+```
