@@ -62,7 +62,7 @@ data = {
 print(json.dumps(data))
 " "$URL" "$WM")
 
-  RESP=$(curl --connect-timeout 15 --max-time 90 --fail-with-body -sS -L \
+  RESP=$(curl --connect-timeout 15 --max-time 600 --fail-with-body -sS -L \
     "$ENDPOINT" ${COMMON_HEADERS[@]+"${COMMON_HEADERS[@]}"} \
     -H "Content-Type: application/json" -d "$PAYLOAD")
 
@@ -86,6 +86,13 @@ print('视频ID   :', d.get('videoId', ''))
 print('标题     :', d.get('title', '（无标题）'))
 print('水印     :', wm_label)
 print('R2地址   :', d.get('ossUrl', '（上传失败）'))
+print('作者     :', d.get('author', ''))
+print('时长     :', d.get('durationSec', d.get('duration', '')))
+print('统计     :', json.dumps(d.get('statistics', {}), ensure_ascii=False))
+if d.get('transcript'):
+    print('文字稿   :', d['transcript'].get('status', 'available'))
+if d.get('chunks'):
+    print('切片数   :', len(d['chunks']))
 print('原始地址 :', d.get('videoUrl', '')[:80] + '...')
 print()
 print(json.dumps(d, ensure_ascii=False, indent=2))
